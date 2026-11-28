@@ -1,0 +1,21 @@
+﻿title: Windows Security Log Cleared
+id: 43a7a272-ddd1-497c-a383-a476c723ec64
+status: experimental
+description: Detects clearing of the Windows Security event log (event 1102).
+references:
+  - https://attack.mitre.org/techniques/T1070/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Planned log maintenance by administrators
+level: high

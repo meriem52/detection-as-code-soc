@@ -1,0 +1,22 @@
+﻿title: AWS Root Account Console Login
+id: 84805aae-ee95-4cb9-9618-1fd78d5c92ab
+status: experimental
+description: Detects a console login by the AWS root account, which should almost never be used.
+references:
+  - https://attack.mitre.org/techniques/T1078/004/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.initial_access
+  - attack.t1078.004
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventName: 'ConsoleLogin'
+    userIdentity.type: 'Root'
+  condition: selection
+falsepositives:
+  - Break-glass procedures (should be documented and rare)
+level: high

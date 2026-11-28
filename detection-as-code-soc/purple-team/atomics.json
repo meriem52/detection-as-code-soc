@@ -1,0 +1,13 @@
+{
+  "_note": "Verify test numbers on the VM with: Invoke-AtomicTest <TID> -ShowDetailsBrief. The script asks for confirmation before every run.",
+  "runs": [
+    { "technique": "T1059.001", "test_numbers": [1] },
+    { "technique": "T1136.001", "test_numbers": [3] },
+    { "technique": "T1053.005", "test_numbers": [1] },
+    { "technique": "T1003.001", "test_numbers": [1] },
+    { "technique": "T1033",     "test_numbers": [1] },
+    { "technique": "T1547.001", "test_numbers": [1] },
+    { "technique": "T1105",     "test_numbers": [1] },
+    { "technique": "T1070.001", "test_numbers": [1] }
+  ]
+}

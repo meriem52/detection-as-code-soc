@@ -1,0 +1,22 @@
+﻿title: AWS IAM Access Key Created
+id: 3ba6bb61-684b-4708-a34f-4015c4b59e53
+status: experimental
+description: Detects creation of a new IAM access key, which can be used for persistence.
+references:
+  - https://attack.mitre.org/techniques/T1098/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.persistence
+  - attack.t1098.001
+logsource:
+  product: aws
+  service: cloudtrail
+detection:
+  selection:
+    eventSource: 'iam.amazonaws.com'
+    eventName: 'CreateAccessKey'
+  condition: selection
+falsepositives:
+  - Legitimate key rotation or new service accounts
+level: low

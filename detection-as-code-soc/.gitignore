@@ -1,0 +1,8 @@
+.env
+*.pem
+*.key
+__pycache__/
+.pytest_cache/
+.venv/
+purple-team/results/atomic_runs.json
+detections/converted/*.txt

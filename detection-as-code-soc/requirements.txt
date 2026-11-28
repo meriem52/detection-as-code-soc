@@ -1,0 +1,5 @@
+pyyaml>=6.0
+pytest>=7.0
+requests>=2.31
+sigma-cli>=1.0
+pysigma-backend-elasticsearch>=1.1

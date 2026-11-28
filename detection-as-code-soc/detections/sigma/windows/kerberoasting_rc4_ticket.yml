@@ -1,0 +1,27 @@
+﻿title: Possible Kerberoasting (RC4 Service Ticket Request)
+id: 2418c8c8-c52f-418e-a348-071a60c99ef7
+status: experimental
+description: Detects Kerberos service ticket requests (4769) using RC4 encryption for non-machine accounts.
+references:
+  - https://attack.mitre.org/techniques/T1558/003/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.credential_access
+  - attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    TicketEncryptionType: '0x17'
+    Status: '0x0'
+  filter_machine:
+    ServiceName|endswith: '$'
+  filter_krbtgt:
+    ServiceName: 'krbtgt'
+  condition: selection and not filter_machine and not filter_krbtgt
+falsepositives:
+  - Legacy applications that only support RC4
+level: medium

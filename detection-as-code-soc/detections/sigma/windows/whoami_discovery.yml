@@ -1,0 +1,21 @@
+﻿title: Whoami Execution
+id: 6dd331df-52b3-4317-90ee-4d01406a65d3
+status: experimental
+description: Detects execution of whoami.exe, frequently used for initial discovery after compromise.
+references:
+  - https://attack.mitre.org/techniques/T1033/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.discovery
+  - attack.t1033
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection:
+    Image|endswith: '\whoami.exe'
+  condition: selection
+falsepositives:
+  - Administrators and scripts using whoami (low fidelity on its own, use for correlation)
+level: low

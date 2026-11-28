@@ -1,0 +1,33 @@
+﻿title: Suspicious LSASS Process Access
+id: 0e96496e-83be-43d4-a7d4-f992caac9739
+status: experimental
+description: Detects processes opening lsass.exe with access rights commonly used by credential dumping tools (Sysmon event 10).
+references:
+  - https://attack.mitre.org/techniques/T1003/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.credential_access
+  - attack.t1003.001
+logsource:
+  category: process_access
+  product: windows
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess|contains:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_known:
+    SourceImage|endswith:
+      - '\wmiprvse.exe'
+      - '\MsMpEng.exe'
+      - '\svchost.exe'
+      - '\csrss.exe'
+  condition: selection and not filter_known
+falsepositives:
+  - Security products and some monitoring agents (extend the filter after tuning)
+level: high

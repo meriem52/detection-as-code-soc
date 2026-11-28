@@ -1,0 +1,30 @@
+# One entry per technique tested during the purple-team run.
+# "query" is an Elasticsearch query_string evaluated on winlogbeat-* within the
+# time window of the atomic run. Adjust field names to what you see in Kibana Discover.
+# NOTE: this validates telemetry + detection logic. Once rules are deployed as
+# Kibana detection rules, extend run_tests.py to query the alerts index instead.
+tests:
+  - technique: T1059.001
+    name: PowerShell encoded command
+    query: 'event.code:1 AND process.command_line:(*EncodedCommand* OR *\ -enc\ * OR *\ -ec\ *)'
+  - technique: T1136.001
+    name: Local account creation
+    query: 'event.code:4720 OR (event.code:1 AND process.name:net.exe AND process.command_line:*\/add*)'
+  - technique: T1053.005
+    name: Scheduled task persistence
+    query: 'event.code:1 AND process.name:schtasks.exe AND process.command_line:*\/create*'
+  - technique: T1003.001
+    name: LSASS memory access
+    query: 'event.code:10 AND winlog.event_data.TargetImage:*lsass.exe'
+  - technique: T1033
+    name: Whoami discovery
+    query: 'event.code:1 AND process.name:whoami.exe'
+  - technique: T1547.001
+    name: Registry Run key
+    query: 'event.code:13 AND registry.path:*CurrentVersion\\Run*'
+  - technique: T1105
+    name: Certutil download
+    query: 'event.code:1 AND process.name:certutil.exe AND process.command_line:*urlcache*'
+  - technique: T1070.001
+    name: Security log cleared
+    query: 'event.code:1102'

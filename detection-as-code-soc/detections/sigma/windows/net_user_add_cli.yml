@@ -1,0 +1,27 @@
+﻿title: User Account Added via net.exe
+id: f6c31117-d28e-4318-89ea-8b1815c8ff60
+status: experimental
+description: Detects use of net.exe or net1.exe to add a user account from the command line.
+references:
+  - https://attack.mitre.org/techniques/T1136/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.persistence
+  - attack.t1136.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\net.exe'
+      - '\net1.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - ' user '
+      - ' /add'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Administrators creating local accounts
+level: medium

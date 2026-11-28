@@ -1,0 +1,21 @@
+﻿title: Registry Run Key Persistence
+id: ed87d0c7-bb1f-4d99-9521-114f4c90aff3
+status: experimental
+description: Detects a value set in a Run registry key (Sysmon event 13).
+references:
+  - https://attack.mitre.org/techniques/T1547/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.persistence
+  - attack.t1547.001
+logsource:
+  category: registry_set
+  product: windows
+detection:
+  selection:
+    TargetObject|contains: '\CurrentVersion\Run'
+  condition: selection
+falsepositives:
+  - Software installers adding autostart entries
+level: medium

@@ -1,0 +1,25 @@
+﻿title: File Download via Certutil
+id: 8d5dc5a1-a85a-47c4-876b-fd3af7ea1a6e
+status: experimental
+description: Detects certutil.exe used to download a file from a URL.
+references:
+  - https://attack.mitre.org/techniques/T1105/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.command_and_control
+  - attack.t1105
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith: '\certutil.exe'
+  selection_cli:
+    CommandLine|contains|all:
+      - 'urlcache'
+      - 'http'
+  condition: selection_img and selection_cli
+falsepositives:
+  - Rare legitimate use by administrators
+level: high

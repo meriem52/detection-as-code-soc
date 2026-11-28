@@ -1,0 +1,28 @@
+﻿title: PowerShell Encoded Command Execution
+id: 9716260e-8183-4b34-9eff-e92b0ed06717
+status: experimental
+description: Detects PowerShell launched with an encoded command, often used to hide payloads.
+references:
+  - https://attack.mitre.org/techniques/T1059/001/
+author: Mariem LOGTARI
+date: 2026/11/28
+tags:
+  - attack.execution
+  - attack.t1059.001
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_img:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -EncodedCommand '
+      - ' -ec '
+  condition: selection_img and selection_cli
+falsepositives:
+  - Some software deployment tools and admin scripts use encoded commands
+level: high

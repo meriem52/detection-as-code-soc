@@ -1,0 +1,80 @@
+{
+  "name": "Detection coverage (Sigma rules)",
+  "versions": {
+    "attack": "16",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Auto-generated from rule tags by scripts/gen_navigator_layer.py",
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#31a354"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "techniques": [
+    {
+      "techniqueID": "T1003.001",
+      "score": 1,
+      "comment": "Suspicious LSASS Process Access"
+    },
+    {
+      "techniqueID": "T1033",
+      "score": 1,
+      "comment": "Whoami Execution"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "Scheduled Task Created via schtasks.exe"
+    },
+    {
+      "techniqueID": "T1059.001",
+      "score": 1,
+      "comment": "PowerShell Encoded Command Execution"
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "comment": "Windows Security Log Cleared"
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 1,
+      "comment": "AWS Root Account Console Login"
+    },
+    {
+      "techniqueID": "T1098.001",
+      "score": 1,
+      "comment": "AWS IAM Access Key Created"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "comment": "File Download via Certutil"
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 2,
+      "comment": "User Account Added via net.exe; New Local User Account Created"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "comment": "Registry Run Key Persistence"
+    },
+    {
+      "techniqueID": "T1558.003",
+      "score": 1,
+      "comment": "Possible Kerberoasting (RC4 Service Ticket Request)"
+    },
+    {
+      "techniqueID": "T1562.008",
+      "score": 1,
+      "comment": "AWS CloudTrail Logging Stopped or Trail Deleted"
+    }
+  ]
+}

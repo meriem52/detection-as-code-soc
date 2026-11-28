@@ -1,0 +1,31 @@
+name: detection-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Rule quality tests
+        run: pytest -v
+      - name: Sigma syntax check
+        run: sigma check detections/sigma
+      - name: Convert rules to Elasticsearch queries
+        run: |
+          mkdir -p detections/converted
+          sigma convert -t lucene -p ecs_windows detections/sigma/windows -o detections/converted/windows_lucene.txt
+      - name: Generate ATT&CK coverage layer
+        run: python scripts/gen_navigator_layer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: detection-artifacts
+          path: |
+            detections/converted/
+            docs/attack-navigator/layer.json
