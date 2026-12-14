@@ -3,7 +3,7 @@
 A mini-SOC lab where detection rules are written as code (Sigma), validated by automated tests,
 mapped to MITRE ATT&CK, and measured with Atomic Red Team purple-team runs.
 
-> Status: **Week 1** (see `docs/roadmap.md`). Replace `Mariem LOGTARI` in the rules and LICENSE.
+> Status: **Week 1** (see `docs/roadmap.md`).
 
 ## What this project demonstrates
 - Telemetry pipeline: Windows + Sysmon -> Winlogbeat -> Elasticsearch/Kibana
